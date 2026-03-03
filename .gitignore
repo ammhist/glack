@@ -1,0 +1,20 @@
+# Database
+data/glack.db
+data/uploads/
+
+# Erlang/rebar3
+gateway/_build/
+gateway/.rebar3/
+*.beam
+*.plt
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Certs
+certs/
+
+# Misc
+*.log
+.DS_Store

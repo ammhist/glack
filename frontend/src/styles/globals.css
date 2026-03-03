@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+ * THEME VARIABLES - Edit these to change the entire app theme
+ * ============================================================================ */
+:root {
+  /* Backgrounds - Light theme */
+  --color-sidebar-bg: #F8F9FA;
+  --color-sidebar-hover: #E9ECEF;
+  --color-chat-bg: #FFFFFF;
+  --color-message-bg: rgba(248, 249, 250, 0.9);
+  --color-message-hover: rgba(233, 236, 239, 0.9);
+  --color-input-bg: rgba(255, 255, 255, 0.95);
+  --color-menu-bg: #FFFFFF;
+  
+  /* Borders - Subtle gray */
+  --color-border: rgba(0, 0, 0, 0.1);
+
+  /* Tldraw Watermark Override Variable */
+  --tl-watermark-display: none;
+  
+  /* Text */
+  --color-text-primary: #1A1D29;
+  --color-text-secondary: #495057;
+  --color-text-muted: #6C757D;
+  --color-text-disabled: #ADB5BD;
+  
+  /* Accent - Bright blue */
+  --color-accent-primary: #5B8EF5;
+  --color-accent-success: #3BA55D;
+  --color-accent-danger: #ED4245;
+  --color-accent-warning: #FAA81A;
+  
+  /* Scrollbar */
+  --color-scrollbar-thumb: rgba(0, 0, 0, 0.2);
+  --color-scrollbar-thumb-hover: rgba(0, 0, 0, 0.3);
+}
+
+/* Hide tldraw production license watermark */
+.tl-watermark,
+button[title^="The tldraw SDK requires a license key"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+
+/* ============================================================================
+ * BASE STYLES
+ * ============================================================================ */
+html {
+  touch-action: manipulation;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-chat-bg);
+  color: var(--color-text-primary);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  backdrop-filter: blur(10px);
+}
+
+#root {
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+}
+
+button, [role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================================================
+ * SCROLLBARS
+ * ============================================================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scrollbar-thumb-hover);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================================================
+ * ANIMATIONS
+ * ============================================================================ */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.25s ease-out;
+}
+
+/* ============================================================================
+ * COMPONENT STYLES
+ * ============================================================================ */
+
+/* Mentions */
+.message-mention-highlight {
+  background-color: color-mix(in srgb, var(--color-accent-primary) 10%, transparent);
+}
+
+.message-mention-tag {
+  color: var(--color-accent-primary);
+  font-weight: 600;
+}
+
+.mention-suggest-menu {
+  background-color: var(--color-sidebar-bg);
+  border-color: var(--color-border);
+}
+
+.mention-suggest-item {
+  color: var(--color-text-primary);
+}
+
+.mention-suggest-item:hover {
+  background-color: var(--color-sidebar-hover);
+}
+
+.mention-suggest-item--active {
+  background-color: color-mix(in srgb, var(--color-accent-primary) 20%, transparent);
+  color: var(--color-accent-primary);
+}
+
+.mention-suggest-meta {
+  color: var(--color-text-muted);
+}
+
+.mention-suggest-everyone-badge {
+  background-color: var(--color-accent-warning);
+}
+
+/* Reactions */
+.reaction-pill--other {
+  background-color: var(--color-message-bg);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.reaction-pill--other:hover,
+.reaction-pill-add:hover {
+  background-color: var(--color-message-hover);
+}
+
+.reaction-pill--mine {
+  background-color: color-mix(in srgb, var(--color-accent-primary) 15%, transparent);
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+}
+
+.reaction-pill-add {
+  background-color: var(--color-message-bg);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+/* Voice/Video */
+@media (min-width: 601px) {
+  .lk-focus-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lk-video-conference .lk-participant-tile,
+  .lk-focus-layout .lk-participant-tile {
+    max-height: 70vh;
+  }
+
+  .lk-video-conference .lk-participant-tile video,
+  .lk-focus-layout .lk-participant-tile video {
+    object-fit: contain !important;
+    background: #000;
+  }
+}

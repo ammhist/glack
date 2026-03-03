@@ -1,0 +1,29 @@
+{application, glack_gateway, [
+    {description, "Glack - Self-hosted Discord-like communication server"},
+    {vsn, "0.1.0"},
+    {registered, []},
+    {mod, {glack_gateway_app, []}},
+    {applications, [
+        kernel,
+        stdlib,
+        crypto,
+        cowboy,
+        esqlite,
+        jiffy,
+        jose,
+        uuid,
+        poolboy
+    ]},
+    {env, [
+        {http_port, 8080},
+        {database_path, "./data/glack.db"},
+        {session_expiry_hours, 168},
+        {livekit_host, "localhost"},
+        {livekit_port, 7880},
+        {livekit_api_key, "devkey"},
+        {livekit_api_secret, "secret"}
+    ]},
+    {modules, []},
+    {licenses, ["MIT"]},
+    {links, []}
+]}.

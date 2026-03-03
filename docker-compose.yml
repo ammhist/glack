@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --config /etc/livekit.yaml
+    network_mode: host
+    volumes:
+      - ./livekit/livekit.yaml:/etc/livekit.yaml
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    network_mode: host
+    volumes:
+      # Persist the SQLite DB and uploads across container restarts.
+      # The image symlinks the release's ./data dir to /data.
+      - ./gateway/data:/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    network_mode: host
+    volumes:
+      # Mount live source for hot reload
+      - ./frontend:/app
+      # Keep the container's node_modules separate from the host mount
+      - /app/node_modules
+      # Cert is at ../certs relative to vite.config.ts; in the container
+      # __dirname is /app so ../certs resolves to /certs
+      - ./certs:/certs
+    restart: unless-stopped
+
+volumes:
+  data:
