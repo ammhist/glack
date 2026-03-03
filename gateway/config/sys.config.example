@@ -1,0 +1,15 @@
+[
+    {glack_gateway, [
+        {http_port, 8180},
+        {database_path, "./data/glack.db"},
+        {session_expiry_hours, 168},
+        {livekit_host, "127.0.0.1"},
+        {livekit_port, 7880},
+        {livekit_api_key, "your-livekit-api-key"},
+        {livekit_api_secret, "your-livekit-api-secret"},
+        %% Web Push / VAPID keys — generate with: npx web-push generate-vapid-keys
+        {vapid_public_key,  "your-vapid-public-key"},
+        {vapid_private_key, "your-vapid-private-key"},
+        {vapid_subject,     "mailto:admin@yourdomain.com"}
+    ]}
+].

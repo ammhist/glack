@@ -1,6 +1,7 @@
-# Database
+# Database & uploads
 data/glack.db
 data/uploads/
+gateway/data/
 
 # Erlang/rebar3
 gateway/_build/
@@ -15,6 +16,13 @@ frontend/dist/
 # Certs
 certs/
 
+# Config with secrets
+gateway/config/sys.config
+
+# Claude settings
+.claude/
+
 # Misc
 *.log
 .DS_Store
+*.bak
